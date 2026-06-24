@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self'; img-src 'self'; font-src 'self'" />
   <title>U &amp; I</title>
   <style>
     /* ─── RESET & BASE ─────────────────────────────────────────────── */
@@ -767,7 +768,11 @@
     })();
 
     /* ─── PASSWORD ────────────────────────────────────────── */
-    const CORRECT_PASSWORD = '12092025';
+    const PASS_HASH = '633d9534027adc9a38d03d56221963a8d993278f33f0c60bcf75cb638d444172';
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
     const lockScreen = document.getElementById('lockScreen');
     const passInput  = document.getElementById('passInput');
     const passBtn    = document.getElementById('passBtn');
@@ -800,8 +805,22 @@
       nowPlaying.classList.toggle('muted', muted);
     });
 
-    function tryUnlock() {
-      if (passInput.value === CORRECT_PASSWORD) {
+    let failCount = 0;
+    const MAX_ATTEMPTS = 5;
+    const LOCKOUT_MS = 30000;
+    let lockedUntil = 0;
+
+    async function tryUnlock() {
+      const now = Date.now();
+      if (now < lockedUntil) {
+        const secs = Math.ceil((lockedUntil - now) / 1000);
+        lockError.textContent = `Demasiados intentos. Espera ${secs}s.`;
+        lockError.classList.remove('hidden');
+        return;
+      }
+      const hash = await sha256(passInput.value);
+      if (hash === PASS_HASH) {
+        failCount = 0;
         lockScreen.classList.add('hidden');
         lockError.classList.add('hidden');
         AudioManager.start();
@@ -812,6 +831,14 @@
           manageCenterVideo(currentIdx);
         }));
       } else {
+        failCount++;
+        if (failCount >= MAX_ATTEMPTS) {
+          lockedUntil = Date.now() + LOCKOUT_MS;
+          lockError.textContent = `Demasiados intentos. Espera 30s.`;
+          failCount = 0;
+        } else {
+          lockError.textContent = `Contraseña incorrecta. Intento ${failCount}/${MAX_ATTEMPTS}.`;
+        }
         lockError.classList.remove('hidden');
         passInput.value = '';
         const card = document.querySelector('.lock-card');
