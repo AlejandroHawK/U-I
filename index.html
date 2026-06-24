@@ -58,6 +58,32 @@
       to   { transform: translate(60px, 40px) scale(1.1); }
     }
 
+    /* ─── SHARED UTILITY CLASSES ─────────────────────────────────────── */
+    .glass-panel {
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glass-circle {
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: 50%;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .gradient-text {
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glass-hover:hover {
+      background: rgba(232,160,184,0.22);
+    }
+
     /* ─── LOCK SCREEN ──────────────────────────────────────────────── */
     #lockScreen {
       position: fixed;
@@ -77,8 +103,6 @@
     }
 
     .lock-card {
-      background: var(--glass);
-      border: 1px solid var(--glass-b);
       border-radius: 24px;
       padding: 52px 44px;
       width: min(420px, 92vw);
@@ -112,9 +136,6 @@
       font-weight: 400;
       letter-spacing: 0.12em;
       background: linear-gradient(135deg, var(--rose), var(--lavender));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
       margin-bottom: 6px;
     }
     .lock-subtitle {
@@ -207,9 +228,6 @@
       font-weight: 400;
       letter-spacing: 0.2em;
       background: linear-gradient(135deg, var(--rose) 0%, var(--lavender) 50%, var(--gold) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
     .gallery-header p {
       margin-top: 8px;
@@ -257,20 +275,15 @@
       position: absolute;
       top: 50%; transform: translateY(-50%);
       z-index: 20;
-      background: var(--glass);
-      border: 1px solid var(--glass-b);
       color: var(--text);
       width: 52px; height: 52px;
-      border-radius: 50%;
       font-size: 1.6rem;
       cursor: pointer;
-      backdrop-filter: blur(12px);
       transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
       display: flex; align-items: center; justify-content: center;
       user-select: none;
     }
     .nav-btn:hover {
-      background: rgba(232,160,184,0.22);
       box-shadow: 0 0 20px rgba(232,160,184,0.2);
       transform: translateY(-50%) scale(1.1);
     }
@@ -433,18 +446,13 @@
 
     .lb-btn {
       position: fixed;
-      background: var(--glass);
-      border: 1px solid var(--glass-b);
       color: var(--text);
-      border-radius: 50%;
       width: 50px; height: 50px;
       font-size: 1.4rem; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      backdrop-filter: blur(10px);
       transition: background 0.2s, transform 0.2s;
       z-index: 8889; user-select: none;
     }
-    .lb-btn:hover { background: rgba(232,160,184,0.22); }
     #lb-close { top: 20px; right: 20px; font-size: 1.1rem; }
     #lb-prev  { left:  20px; top: 50%; transform: translateY(-50%); }
     #lb-next  { right: 20px; top: 50%; transform: translateY(-50%); }
@@ -463,11 +471,6 @@
       bottom: 28px; right: 28px;
       z-index: 7000;
       width: 50px; height: 50px;
-      border-radius: 50%;
-      border: 1px solid var(--glass-b);
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       color: var(--text);
       font-size: 1.3rem;
       cursor: pointer;
@@ -479,7 +482,6 @@
     }
     #muteBtn.visible { display: flex; }
     #muteBtn:hover {
-      background: rgba(232,160,184,0.22);
       box-shadow: 0 6px 30px rgba(232,160,184,0.25);
       transform: scale(1.12);
     }
@@ -493,10 +495,6 @@
       display: none;
       align-items: center;
       gap: 8px;
-      background: var(--glass);
-      border: 1px solid var(--glass-b);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border-radius: 50px;
       padding: 7px 16px 7px 12px;
       max-width: min(260px, 70vw);
@@ -544,9 +542,9 @@
   <!-- ║              LOCK SCREEN                            ║ -->
   <!-- ╚══════════════════════════════════════════════════════╝ -->
   <div id="lockScreen">
-    <div class="lock-card">
+    <div class="lock-card glass-panel">
       <span class="lock-heart">🩷</span>
-      <h1 class="lock-title">U &amp; I</h1>
+      <h1 class="lock-title gradient-text">U &amp; I</h1>
       <p class="lock-subtitle">Ingresa la contraseña para continuar</p>
       <input
         id="passInput"
@@ -566,15 +564,15 @@
   <!-- ╚══════════════════════════════════════════════════════╝ -->
   <div id="gallery">
     <header class="gallery-header">
-      <h1>U &amp; I</h1>
+      <h1 class="gradient-text">U &amp; I</h1>
       <p>Feliz Cumpleaños mi Mire</p>
       <div class="header-line"></div>
     </header>
 
     <div class="carousel-outer">
-      <button class="nav-btn" id="prevBtn" aria-label="Anterior">&#8249;</button>
+      <button class="nav-btn glass-circle glass-hover" id="prevBtn" aria-label="Anterior">&#8249;</button>
       <div class="carousel-stage" id="carouselStage"></div>
-      <button class="nav-btn" id="nextBtn" aria-label="Siguiente">&#8250;</button>
+      <button class="nav-btn glass-circle glass-hover" id="nextBtn" aria-label="Siguiente">&#8250;</button>
     </div>
 
     <div class="carousel-footer">
@@ -587,19 +585,19 @@
   <!-- ║              LIGHTBOX                               ║ -->
   <!-- ╚══════════════════════════════════════════════════════╝ -->
   <div id="lightbox">
-    <button class="lb-btn" id="lb-close" title="Cerrar">✕</button>
-    <button class="lb-btn" id="lb-prev"  title="Anterior">‹</button>
+    <button class="lb-btn glass-circle glass-hover" id="lb-close" title="Cerrar">✕</button>
+    <button class="lb-btn glass-circle glass-hover" id="lb-prev"  title="Anterior">‹</button>
     <div id="lb-media-wrap"></div>
-    <button class="lb-btn" id="lb-next"  title="Siguiente">›</button>
+    <button class="lb-btn glass-circle glass-hover" id="lb-next"  title="Siguiente">›</button>
     <span id="lb-counter"></span>
   </div>
 
   <!-- Floating mute button (shown after login) -->
-  <div id="nowPlaying">
+  <div id="nowPlaying" class="glass-panel">
     <span class="np-icon">♫</span>
     <span class="np-text" id="npText"></span>
   </div>
-  <button id="muteBtn" aria-label="Silenciar música">🎵</button>
+  <button id="muteBtn" class="glass-circle glass-hover" aria-label="Silenciar música">🎵</button>
 
   <script>
     /* ════════════════════════════════════════════════════════
@@ -608,6 +606,82 @@
        type: 'image' | 'video'
        src:  ruta relativa desde index.html
     ════════════════════════════════════════════════════════ */
+    /* ════════════════════════════════════════════════════════
+       SHARED UTILITIES
+    ════════════════════════════════════════════════════════ */
+    function wrapIndex(idx, delta, total) {
+      return (idx + delta + total) % total;
+    }
+
+    function formatCounter(idx, total) {
+      return `${idx + 1} / ${total}`;
+    }
+
+    function createImage(src, alt, opts = {}) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = alt;
+      if (opts.lazy)       img.loading   = 'lazy';
+      if (opts.noDrag)     img.draggable = false;
+      return img;
+    }
+
+    function createVideo(src, opts = {}) {
+      const vid = document.createElement('video');
+      vid.src = src;
+      if (opts.muted)      vid.muted       = true;
+      if (opts.loop)       vid.loop        = true;
+      if (opts.inline)     vid.playsInline = true;
+      if (opts.controls)   vid.controls    = true;
+      if (opts.autoplay)   vid.autoplay    = true;
+      if (opts.preload)    vid.preload     = opts.preload;
+      if (opts.noDrag)     vid.draggable   = false;
+      return vid;
+    }
+
+    function cleanupVideo(video) {
+      if (!video) return null;
+      video.pause();
+      video.currentTime = 0;
+      return null;
+    }
+
+    function makeDragHandler(element, { onSwipe, threshold = 45 }) {
+      let startX = 0, moved = false, active = false;
+
+      function onStart(x) {
+        startX = x;
+        moved = false;
+        active = true;
+        wasDragged = false;
+      }
+
+      function onMove(x) {
+        if (active && Math.abs(x - startX) > 8) moved = true;
+      }
+
+      function onEnd(x) {
+        if (!active) return;
+        active = false;
+        const dx = x - startX;
+        if (moved && Math.abs(dx) > threshold) {
+          wasDragged = true;
+          onSwipe(dx < 0 ? 1 : -1);
+        } else {
+          wasDragged = false;
+        }
+        moved = false;
+      }
+
+      element.addEventListener('touchstart', e => onStart(e.touches[0].clientX), { passive: true });
+      element.addEventListener('touchmove', e => onMove(e.touches[0].clientX), { passive: true });
+      element.addEventListener('touchend', e => onEnd(e.changedTouches[0].clientX));
+
+      element.addEventListener('mousedown', e => { e.preventDefault(); onStart(e.clientX); });
+      window.addEventListener('mousemove', e => onMove(e.clientX));
+      window.addEventListener('mouseup', e => onEnd(e.clientX));
+    }
+
     const MEDIA = [
       { type: 'image', src: 'public/U-I.jpeg' },
       { type: 'image', src: 'public/U-I1.jpeg' },
@@ -838,21 +912,9 @@
       card.dataset.index = i;
 
       if (item.type === 'image') {
-        const img = document.createElement('img');
-        img.src       = item.src;
-        img.alt       = `Momento ${i + 1}`;
-        img.loading   = 'lazy';
-        img.draggable = false;
-        card.appendChild(img);
+        card.appendChild(createImage(item.src, `Momento ${i + 1}`, { lazy: true, noDrag: true }));
       } else {
-        const vid = document.createElement('video');
-        vid.src         = item.src;
-        vid.muted       = true;
-        vid.loop        = true;
-        vid.playsInline = true;
-        vid.preload     = 'metadata';
-        vid.draggable   = false;
-        card.appendChild(vid);
+        card.appendChild(createVideo(item.src, { muted: true, loop: true, inline: true, preload: 'metadata', noDrag: true }));
         const badge = document.createElement('span');
         badge.className   = 'card-badge';
         badge.textContent = '\u25b6 VIDEO';
@@ -918,7 +980,7 @@
     function updateCarousel() {
       cards.forEach((card, i) => applyTransform(card, normalizeOffset(i)));
       dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIdx));
-      counter.textContent = `${currentIdx + 1} / ${N}`;
+      counter.textContent = formatCounter(currentIdx, N);
     }
 
     function manageCenterVideo(idx) {
@@ -930,17 +992,19 @@
       });
     }
 
-    function navigate(dir) {
-      currentIdx = (currentIdx + dir + N) % N;
+    function setCarouselIndex(idx) {
+      currentIdx = idx;
       updateCarousel();
       manageCenterVideo(currentIdx);
     }
 
+    function navigate(dir) {
+      setCarouselIndex(wrapIndex(currentIdx, dir, N));
+    }
+
     function goTo(idx) {
       if (idx === currentIdx) return;
-      currentIdx = idx;
-      updateCarousel();
-      manageCenterVideo(currentIdx);
+      setCarouselIndex(idx);
     }
 
     updateCarousel();
@@ -958,50 +1022,8 @@
       });
     });
 
-    /* ── Touch swipe ── */
-    let touchStartX = 0, touchMoved = false;
-    stage.addEventListener('touchstart', e => {
-      touchStartX = e.touches[0].clientX;
-      touchMoved = false; wasDragged = false;
-    }, { passive: true });
-    stage.addEventListener('touchmove', () => { touchMoved = true; }, { passive: true });
-    stage.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (touchMoved && Math.abs(dx) > 45) {
-        wasDragged = true;
-        navigate(dx < 0 ? 1 : -1);
-      }
-    });
-
-    /* ── Mouse drag ── */
-    let mouseDown = false, mouseStartX = 0, mouseMoved = false;
-    stage.addEventListener('mousedown', e => {
-      mouseDown = true; mouseStartX = e.clientX;
-      wasDragged = false; mouseMoved = false;
-      e.preventDefault();
-    });
-    window.addEventListener('mousemove', e => {
-      if (mouseDown && Math.abs(e.clientX - mouseStartX) > 8) mouseMoved = true;
-    });
-    window.addEventListener('mouseup', e => {
-      if (!mouseDown) return;
-      mouseDown = false;
-      const dx = e.clientX - mouseStartX;
-      if (mouseMoved && Math.abs(dx) > 50) {
-        wasDragged = true;
-        navigate(dx < 0 ? 1 : -1);
-      } else {
-        wasDragged = false;
-      }
-      mouseMoved = false;
-    });
-
-    /* ── Keyboard ── */
-    document.addEventListener('keydown', e => {
-      if (lightbox.classList.contains('open')) return;
-      if (e.key === 'ArrowLeft')  navigate(-1);
-      if (e.key === 'ArrowRight') navigate(1);
-    });
+    /* ── Unified touch + mouse drag ── */
+    makeDragHandler(stage, { onSwipe: navigate, threshold: 45 });
 
     window.addEventListener('resize', updateCarousel);
 
@@ -1023,35 +1045,30 @@
       lightbox.classList.remove('open');
       document.body.style.overflow = '';
       AudioManager.gallery();
-      if (lbVideo) { lbVideo.pause(); lbVideo.currentTime = 0; lbVideo = null; }
+      lbVideo = cleanupVideo(lbVideo);
       setTimeout(() => { lbWrap.innerHTML = ''; }, 360);
       manageCenterVideo(currentIdx);
     }
 
     function renderLbMedia() {
-      if (lbVideo) { lbVideo.pause(); lbVideo.currentTime = 0; lbVideo = null; }
+      lbVideo = cleanupVideo(lbVideo);
       lbWrap.innerHTML = '';
       const item = MEDIA[lbIndex];
-      lbCount.textContent = `${lbIndex + 1} / ${N}`;
+      lbCount.textContent = formatCounter(lbIndex, N);
 
-      // Adjust background music volume for current media type
       item.type === 'video' ? AudioManager.video() : AudioManager.image();
 
       if (item.type === 'image') {
-        const img = document.createElement('img');
-        img.src = item.src;
-        img.alt = `Momento ${lbIndex + 1}`;
-        lbWrap.appendChild(img);
+        lbWrap.appendChild(createImage(item.src, `Momento ${lbIndex + 1}`));
       } else {
-        const vid = document.createElement('video');
-        vid.src = item.src; vid.controls = true; vid.autoplay = true;
+        const vid = createVideo(item.src, { controls: true, autoplay: true });
         lbWrap.appendChild(vid);
         lbVideo = vid;
       }
     }
 
     function lbNavigate(dir) {
-      lbIndex = (lbIndex + dir + N) % N;
+      lbIndex = wrapIndex(lbIndex, dir, N);
       renderLbMedia();
     }
 
@@ -1059,11 +1076,13 @@
     document.getElementById('lb-prev').addEventListener('click', () => lbNavigate(-1));
     document.getElementById('lb-next').addEventListener('click', () => lbNavigate(1));
     lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+    /* ── Unified keyboard handler ── */
     document.addEventListener('keydown', e => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape')     closeLightbox();
-      if (e.key === 'ArrowLeft')  lbNavigate(-1);
-      if (e.key === 'ArrowRight') lbNavigate(1);
+      const lbOpen = lightbox.classList.contains('open');
+      if (e.key === 'Escape' && lbOpen)     { closeLightbox(); return; }
+      if (e.key === 'ArrowLeft')  { lbOpen ? lbNavigate(-1) : navigate(-1); return; }
+      if (e.key === 'ArrowRight') { lbOpen ? lbNavigate(1)  : navigate(1);  return; }
     });
   </script>
 </body>
