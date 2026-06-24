@@ -655,7 +655,14 @@
       // Two Audio nodes enable crossfade
       let audioA = new Audio();
       let audioB = new Audio();
-      [audioA, audioB].forEach(a => { a.loop = false; a.preload = 'auto'; });
+      [audioA, audioB].forEach(a => {
+        a.loop = false;
+        a.preload = 'auto';
+        a.onerror = () => {
+          console.warn('Audio load failed:', a.src);
+          if (a === active) onSongEnd();
+        };
+      });
       let active   = audioA;
       let inactive = audioB;
 
@@ -691,11 +698,15 @@
         const delta = (to - from) / STEPS;
         const delay = ms / STEPS;
         let n = 0;
-        return setInterval(() => {
+        const id = setInterval(() => {
           n++;
           el.volume = Math.min(1, Math.max(0, from + delta * n));
-          if (n >= STEPS) { el.volume = Math.max(0, Math.min(1, to)); }
+          if (n >= STEPS) {
+            el.volume = Math.max(0, Math.min(1, to));
+            clearInterval(id);
+          }
         }, delay);
+        return id;
       }
 
       /* ── Set volume with smooth transition ── */
@@ -711,7 +722,10 @@
         inactive.src    = src;
         inactive.volume = 0;
         inactive.currentTime = 0;
-        inactive.play().catch(() => {});
+        inactive.play().catch(err => {
+          console.warn('Crossfade play failed:', err.message);
+          onSongEnd();
+        });
 
         const target = isMuted ? 0 : baseVol;
         fadeEl(active,   active.volume, 0,      CROSS_MS);
@@ -743,7 +757,10 @@
         active.src    = src;
         active.volume = 0;
         active.onended = onSongEnd;
-        active.play().catch(() => {});
+        active.play().catch(err => {
+          console.warn('Audio start failed:', err.message);
+          onSongEnd();
+        });
         fadeEl(active, 0, VOL.gallery, FADE_MS);
         baseVol = VOL.gallery;
         notifyTrack(src);
@@ -843,6 +860,11 @@
         img.alt       = `Momento ${i + 1}`;
         img.loading   = 'lazy';
         img.draggable = false;
+        img.onerror   = () => {
+          console.warn('Image failed to load:', item.src);
+          img.alt = 'No se pudo cargar la imagen';
+          card.style.backgroundColor = 'rgba(255,255,255,0.05)';
+        };
         card.appendChild(img);
       } else {
         const vid = document.createElement('video');
@@ -852,6 +874,10 @@
         vid.playsInline = true;
         vid.preload     = 'metadata';
         vid.draggable   = false;
+        vid.onerror     = () => {
+          console.warn('Video failed to load:', item.src);
+          card.style.backgroundColor = 'rgba(255,255,255,0.05)';
+        };
         card.appendChild(vid);
         const badge = document.createElement('span');
         badge.className   = 'card-badge';
@@ -925,7 +951,9 @@
       cards.forEach((card, i) => {
         const vid = card.querySelector('video');
         if (!vid) return;
-        if (i === idx) vid.play().catch(() => {});
+        if (i === idx) vid.play().catch(err => {
+          console.warn('Carousel video play failed for card', i, ':', err.message);
+        });
         else { vid.pause(); vid.currentTime = 0; }
       });
     }
@@ -941,6 +969,11 @@
       currentIdx = idx;
       updateCarousel();
       manageCenterVideo(currentIdx);
+    }
+
+    if (N === 0) {
+      console.warn('MEDIA array is empty — no content to display.');
+      counter.textContent = '0 / 0';
     }
 
     updateCarousel();
@@ -1041,11 +1074,21 @@
         const img = document.createElement('img');
         img.src = item.src;
         img.alt = `Momento ${lbIndex + 1}`;
+        img.onerror = () => {
+          console.warn('Lightbox image failed to load:', item.src);
+          img.alt = 'No se pudo cargar la imagen';
+        };
         lbWrap.appendChild(img);
       } else {
         const vid = document.createElement('video');
         vid.src = item.src; vid.controls = true; vid.autoplay = true;
+        vid.onerror = () => {
+          console.warn('Lightbox video failed to load:', item.src);
+        };
         lbWrap.appendChild(vid);
+        vid.play().catch(err => {
+          console.warn('Lightbox video autoplay failed:', err.message);
+        });
         lbVideo = vid;
       }
     }
